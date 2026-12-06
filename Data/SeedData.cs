@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using UniversityIdentityApp.Models;
 namespace UniversityIdentityApp.Data;
@@ -25,23 +25,30 @@ public static class SeedData
         {
             var admin = new ApplicationUser
             {
-                UserName = email,
-                Email = email,
-                FirstName = "Admin",
-                LastName = "User",
-                EmailConfirmed = true
+                UserName = email, Email = email,
+                FirstName = "Admin", LastName = "User", EmailConfirmed = true
             };
             var result = await userManager.CreateAsync(admin, password);
             if (result.Succeeded)
                 await userManager.AddToRoleAsync(admin, "Admin");
         }
 
+        // Пагинацияны тексеру үшін 12 студент (3 бет)
         if (!await db.Students.AnyAsync())
         {
             db.Students.AddRange(
-                new Student { FullName = "Нурлаева Әсем", Group = "ИСК243" },
-                new Student { FullName = "Тест Студент 1", Group = "ИСК243" },
-                new Student { FullName = "Тест Студент 2", Group = "ИСК243" });
+                new Student { FirstName = "Әсем", LastName = "Нурлаева", Specialty = "Информатика" },
+                new Student { FirstName = "Айбек", LastName = "Серіков", Specialty = "Информатика" },
+                new Student { FirstName = "Данияр", LastName = "Омаров", Specialty = "Экономика" },
+                new Student { FirstName = "Айгерім", LastName = "Төлеубаева", Specialty = "Құқықтану" },
+                new Student { FirstName = "Ерлан", LastName = "Жақсыбеков", Specialty = "Информатика" },
+                new Student { FirstName = "Мадина", LastName = "Қасымова", Specialty = "Математика" },
+                new Student { FirstName = "Нұрлан", LastName = "Әбілов", Specialty = "Информатика" },
+                new Student { FirstName = "Томирис", LastName = "Сатыбалдиева", Specialty = "Экономика" },
+                new Student { FirstName = "Арман", LastName = "Байжанов", Specialty = "Құқықтану" },
+                new Student { FirstName = "Дана", LastName = "Мұратова", Specialty = "Информатика" },
+                new Student { FirstName = "Санжар", LastName = "Ким", Specialty = "Математика" },
+                new Student { FirstName = "Лаура", LastName = "Ахметова", Specialty = "Информатика" });
             await db.SaveChangesAsync();
         }
     }

@@ -1,0 +1,34 @@
+@model UniversityIdentityApp.ViewModels.StudentFormViewModel
+@{ ViewData["Title"] = "Студент қосу"; }
+
+<h2>Студент қосу</h2>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="FirstName" class="form-label"></label>
+        <input asp-for="FirstName" class="form-control" />
+        <span asp-validation-for="FirstName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="LastName" class="form-label"></label>
+        <input asp-for="LastName" class="form-control" />
+        <span asp-validation-for="LastName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Specialty" class="form-label"></label>
+        <input asp-for="Specialty" class="form-control" />
+        <span asp-validation-for="Specialty" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ProfileImage" class="form-label"></label>
+        <input asp-for="ProfileImage" class="form-control" accept="image/jpeg,image/png" />
+        <span asp-validation-for="ProfileImage" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Сақтау</button>
+    <a asp-action="Index" class="btn btn-secondary">Артқа</a>
+</form>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

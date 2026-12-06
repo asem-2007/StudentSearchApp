@@ -40,6 +40,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles(); // жүктелген суреттерді (wwwroot/uploads) көрсету үшін қажет
 app.UseRouting();
 
 app.UseAuthentication();

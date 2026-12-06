@@ -1,8 +1,10 @@
-﻿namespace UniversityIdentityApp.Models;
+namespace UniversityIdentityApp.Models;
 
 public class Student
 {
     public int Id { get; set; }
-    public string FullName { get; set; } = string.Empty;
-    public string Group { get; set; } = string.Empty;
+    public string FirstName { get; set; } = string.Empty;
+    public string LastName { get; set; } = string.Empty;
+    public string Specialty { get; set; } = string.Empty;
+    public string? ProfileImagePath { get; set; }
 }

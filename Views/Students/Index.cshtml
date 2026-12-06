@@ -1,23 +1,95 @@
-@model IEnumerable<UniversityIdentityApp.Models.Student>
+@model UniversityIdentityApp.ViewModels.StudentListViewModel
 @{ ViewData["Title"] = "Студенттер"; }
+
 <h2>Студенттер тізімі</h2>
-<table class="table">
-    <thead><tr><th>Аты-жөні</th><th>Топ</th><th></th></tr></thead>
-    <tbody>
-    @foreach (var s in Model)
+
+@if (TempData["Success"] is string successMessage)
+{
+    <div class="alert alert-success">@successMessage</div>
+}
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="text" name="searchString" value="@Model.SearchString" class="form-control"
+               placeholder="Аты, тегі немесе мамандығы" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Іздеу</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Тазалау</a>
+    </div>
+    @if (User.IsInRole("Admin"))
     {
-        <tr>
-            <td>@s.FullName</td>
-            <td>@s.Group</td>
-            <td>
-                @if (User.IsInRole("Admin"))
-                {
-                    <form asp-action="Delete" asp-route-id="@s.Id" method="post">
-                        <button type="submit" class="btn btn-danger btn-sm">Жою</button>
-                    </form>
-                }
-            </td>
-        </tr>
+        <div class="col-auto ms-auto">
+            <a asp-action="Create" class="btn btn-success">Студент қосу</a>
+        </div>
     }
-    </tbody>
-</table>
+</form>
+
+@if (!Model.Students.Any())
+{
+    <div class="alert alert-info">Ештеңе табылмады.</div>
+}
+else
+{
+    <p class="text-muted">Барлығы: @Model.TotalCount &nbsp;|&nbsp; Бет @Model.PageNumber / @Model.TotalPages</p>
+
+    <table class="table align-middle">
+        <thead>
+            <tr><th></th><th>Аты</th><th>Тегі</th><th>Мамандығы</th><th></th></tr>
+        </thead>
+        <tbody>
+        @foreach (var s in Model.Students)
+        {
+            var initials = $"{s.FirstName.FirstOrDefault()}{s.LastName.FirstOrDefault()}";
+            <tr>
+                <td style="width:64px">
+                    @if (!string.IsNullOrEmpty(s.ProfileImagePath))
+                    {
+                        <img src="@s.ProfileImagePath" alt="Аватар" width="48" height="48"
+                             class="rounded-circle" style="object-fit:cover" />
+                    }
+                    else
+                    {
+                        <span class="rounded-circle bg-secondary text-white d-inline-flex align-items-center justify-content-center"
+                              style="width:48px;height:48px">@initials</span>
+                    }
+                </td>
+                <td>@s.FirstName</td>
+                <td>@s.LastName</td>
+                <td>@s.Specialty</td>
+                <td>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <form asp-action="Delete" asp-route-id="@s.Id" method="post">
+                            <button type="submit" class="btn btn-danger btn-sm">Жою</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <nav>
+        <ul class="pagination">
+            <li class="page-item @(Model.PageNumber <= 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index"
+                   asp-route-searchString="@Model.SearchString"
+                   asp-route-pageNumber="@(Model.PageNumber - 1)">Алдыңғы</a>
+            </li>
+            @for (var i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.PageNumber ? "active" : "")">
+                    <a class="page-link" asp-action="Index"
+                       asp-route-searchString="@Model.SearchString"
+                       asp-route-pageNumber="@i">@i</a>
+                </li>
+            }
+            <li class="page-item @(Model.PageNumber >= Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Index"
+                   asp-route-searchString="@Model.SearchString"
+                   asp-route-pageNumber="@(Model.PageNumber + 1)">Келесі</a>
+            </li>
+        </ul>
+    </nav>
+}
